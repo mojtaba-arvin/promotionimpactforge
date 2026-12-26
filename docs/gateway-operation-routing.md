@@ -159,3 +159,32 @@ When Gateway updates an existing PR branch through GH-020, the target's live bas
 ## Gateway permission and lifecycle preflight
 
 Before a privileged operation, distinguish Gateway control-plane permissions, Gateway atomic-claim storage, the exact target App installation token, and any target workflow `GITHUB_TOKEN`. Do not report a Gateway claim-write failure as a target `workflows:write` failure, and do not widen target permissions as a generic workaround. Require exact deployed-SHA evidence, operation-specific minimum permissions, enabled workflow/input compatibility where applicable, and terminal lifecycle metadata before Apply. See the [Gateway compatibility preflight contract](reference/gateway-compatibility-preflight-v1.md) for the failure taxonomy and ownership boundaries.
+
+## Versioned compatibility contract: GH-021 Bootstrap v1.1.1 transition
+
+**Contract ID:** `promotionimpactforge-gh021-bootstrap-v111-transition-v1`
+
+**Scope:** one existing schema-v2 adopter only: `mojtaba-arvin/promotionimpactforge` (repository ID `1511052680`). This is a one-time bridge for the controlled Template Update; it is not a general override for other repositories.
+
+### Exact versions and evidence
+
+- Target's current Gateway pin: `mojtaba-arvin/github-agent-gateway` ref `8b0b156156411db9cc4ba964e71cbe420a0dc75a`, Skill version `0.3.3`.
+- Deployed Gateway runtime used for this transition: version `0.7.0`, exact main SHA `08cf5d1e5e85c3a48f86fc3303835e4f5e95053d`.
+- The deployed Gateway GH-021 capability catalog and executable API contract both identify Bootstrap v1.1.1 release commit `c1ea065304317d91d117c3d1da6080a5161f1417` as the sole primary source for new Template Update previews. Its functional source is `2941d6ea642a717bf51eaed95445a0fcec71df23`; its release manifest pins Gateway child version `0.4.0` at `1adf15e1a814099b07c9430b4a83ce0162de8e26`.
+- The target's pinned Skill 0.3.3 predates that primary-source change and lists Bootstrap v0.2.20 commit `c8778886fda3d490cb95e9d02bfe25fad79b6031`. The current deployed Gateway runtime explicitly accepts c1ea... in the GH-021 catalog, strict request schema, and executable source allowlist. The GH-021 operation name and `contract_version=1` protocol are present in both the pinned and deployed Skill contracts; this exception changes only the approved immutable Bootstrap source value for this exact target.
+- Bootstrap v1.1.1's managed `gateway_attestation.py` accepts a Gateway dispatch Issue in either `open` or `closed` state. This is compatible with Gateway's successful-dispatch lifecycle, which closes a request Issue after publishing the dispatch result. The target's current managed file is older and must be updated only through the Template Update PR.
+
+### Preconditions and permitted sequence
+
+1. Obtain a fresh GH-022 `gateway.instance.qualify` result for this exact target and its current Gateway pin. For Preview, require at least `contents:read`; before Apply, qualify the exact Apply permission set: `contents:write`, `workflows:write`, `issues:read`, `pull_requests:read`, and `administration:read`. The qualification must independently verify repository ID, public visibility, Gateway App ID, installation identity, pinned Gateway ref/version, and granted permissions.
+2. Use GH-021 `bootstrap.adoption` with `contract_version=1`, `operation=template_update_preview`, and exact `source_commit=c1ea065304317d91d117c3d1da6080a5161f1417`. Preview is read-only. Require the exact destination base SHA, plan digest, idempotency key, per-file hashes/ownership, complete child evidence, and no drift, collision, semantic conflict, or unsafe overwrite.
+3. Apply only after a READY Preview and a fresh Apply-permission qualification. Bind the exact Preview destination base SHA, plan digest, idempotency key, and source commit. Apply is PR-only; do not edit managed files locally, write the default branch, force-update refs, bypass required checks, or reuse a stale digest.
+4. After normal PR merge, independently read back the final main SHA, manifest provenance, managed-file hashes, and ownership counts. Run the separate read-only `repository_admin_audit`; only MATCH is fully reconciled. NEEDS_UPDATE requires a separate GH-024 authorization and must not be silently changed as part of this contract.
+
+### Explicit exclusions and expiry
+
+- Do not dispatch the legacy `initialize-template.yml` or deprecated `template-update.yml` workflows for this existing schema-v2 adopter.
+- Do not locally patch `scripts/github-repository-bootstrap/gateway_attestation.py`; it is Bootstrap-managed.
+- Do not change repository settings, rulesets, or branch protection under this compatibility contract.
+- This exception expires after the reviewed Template Update has upgraded the target's Gateway child pin/lock to Bootstrap v1.1.1's declared Gateway child `0.4.0` at `1adf15e1a814099b07c9430b4a83ce0162de8e26`. Subsequent work must use the target's refreshed pinned Skill and lock.
+
