@@ -630,9 +630,9 @@
         "source_path": "bootstrap-manifest.schema.json",
         "reconciliation": {
           "version": 1,
-          "migration_id": "update-policy-v1",
-          "base_source_path": "migration-bases/bootstrap-manifest-schema-v2.json",
-          "base_sha256": "773d9fddf7b0d544a55b8463a260aaf7b320de00759ebb30d76423a167154d20"
+          "migration_id": "bootstrap-manifest-schema-v2-v1-0-9",
+          "base_source_path": "docs/reconciliation-bases/bootstrap-manifest-schema-v2-v1-0-9.json",
+          "base_sha256": "b961b14ff67cdb61669120b3826929d356c1eedf90d897eabdadd25a66e84ee0"
         }
       },
       "scripts/github-repository-bootstrap/task_owner_authorization.py": {
@@ -684,6 +684,9 @@
         "owner": "bootstrap-managed",
         "source_path": "scripts/check_branch_name.py",
         "sha256": "4ab807c1d15007972ec8e9d8c65673a7f815051469fa05154053490c456a62ca"
+      },
+      "docs/reconciliation-bases/bootstrap-manifest-schema-v2-v1-0-9.json": {
+        "owner": "repository-owned"
       }
     }
   },
