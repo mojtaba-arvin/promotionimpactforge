@@ -1,4 +1,22 @@
-# GitHub Repository Bootstrap
+# Promotion Impact Forge
+
+**Promotion planning and commercial-impact assessment for retail and FMCG teams.**
+
+Promotion Impact Forge is a product concept for commercial teams that plan sales offers, assess potential outcomes, review campaign execution, and learn from post-campaign evidence. It connects promotion objectives and scenario assumptions with commercial measures and transparent outcome assessment. This repository documents the product concept; it does not claim validated forecasting, causal attribution, customer deployment, retailer data integrations, or measured ROI.
+
+## Product documentation
+
+- [Product brief](docs/product-brief.md)
+- [Capability scope](docs/capability-scope.md)
+- [Competitor and alternative landscape](docs/competitor-landscape.md)
+- [Naming and positioning](docs/naming-and-positioning.md)
+- [Product discovery questions](docs/product-discovery.md)
+
+Observed sales changes are not automatically incremental promotion effects. Seasonality, distribution, inventory, price changes, competitor activity, and concurrent campaigns can affect outcomes. Commercial owners retain authority over pricing, funding, and campaign decisions. No analytical method, architecture, database, vendor, API, or integration is selected here.
+
+---
+
+## Repository operations baseline
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
