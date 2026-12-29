@@ -718,7 +718,7 @@
       },
       ".github/branch-policy.json": {
         "owner": "repository-owned",
-        "sha256": "f2303f64de7746259a314c6ce51495e349e26fe6e124f13c09de8bef0909d1af"
+        "sha256": "6e10eacc67dbc956e0eb2c12c0cef79bf251c34bbb073650f86c186d9b8a1128"
       }
     }
   },
