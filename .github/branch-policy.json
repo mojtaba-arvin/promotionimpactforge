@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "branch_pattern": "^(main|(?:feat|fix|test|docs|refactor|perf|ci|build|chore|audit|quality)/issue-[1-9][0-9]*(?:-recovery-[1-9][0-9]*)?)$",
+  "branch_pattern": "^(main|(feat|fix|test|docs|refactor|perf|ci|build|chore|audit|quality)/issue-[1-9][0-9]*(?:-recovery-[1-9][0-9]*)?)$",
   "preferred_branch_template": "chore/issue-{issue_number}",
   "validator": {
-    "path": "scripts/check_branch_name.py",
-    "sha256": "4ab807c1d15007972ec8e9d8c65673a7f815051469fa05154053490c456a62ca"
+    "path": "scripts/validate_branch_name.py",
+    "sha256": "38f156ddb485e071923d1a99b7747749182209f52924a8e966b8a0e9f505a3f1"
   },
   "bound_files": {
     "scripts/check_branch_name.py": "4ab807c1d15007972ec8e9d8c65673a7f815051469fa05154053490c456a62ca",
